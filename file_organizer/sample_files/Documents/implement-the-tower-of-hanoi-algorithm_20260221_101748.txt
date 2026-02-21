@@ -1,0 +1,29 @@
+** start of main.py **
+
+def hanoi_solver(n):
+
+    rods = [list(range(n, 0, -1)), [], []]
+    moves = []
+
+    def record_moves():
+        moves.append(f"{rods[0]} {rods[1]} {rods[2]}")
+
+    def move(num_disks, source, target, temporary):
+        if num_disks == 1:
+            rods[target].append(rods[source].pop())
+            record_moves()
+        else:
+            move(num_disks - 1, source, temporary, target)
+            rods[target].append(rods[source].pop())
+            record_moves()
+
+            move(num_disks - 1, temporary, target, source)
+
+    record_moves()
+    
+    move(n, 0, 2, 1)
+
+    return '\n'.join(moves)
+
+** end of main.py **
+

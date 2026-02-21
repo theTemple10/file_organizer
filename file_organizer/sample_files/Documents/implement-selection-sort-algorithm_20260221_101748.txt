@@ -1,0 +1,16 @@
+** start of main.py **
+
+def selection_sort(numbers):
+    n = len(numbers)
+    for i in range(n):
+        min_index = i
+        for j in range(i + 1, n):
+            if numbers[j] < numbers[min_index]:
+                min_index = j
+        if min_index != i:
+            numbers[i], numbers[min_index] = numbers[min_index], numbers[i]
+    return numbers
+print(selection_sort([33, 1, 89, 2, 67, 245]))
+
+** end of main.py **
+

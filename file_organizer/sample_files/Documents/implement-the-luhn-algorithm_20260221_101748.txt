@@ -1,0 +1,31 @@
+** start of main.py **
+
+def verify_card_number(number):
+
+    numbers = number.replace('-', '')
+    numbers = numbers.replace(' ', '')
+    
+    total = 0
+    reversed_numbers = numbers[::-1]
+
+    for i, digit in enumerate(reversed_numbers):
+        n = int(digit)
+        if i % 2 == 1:
+            n *= 2
+            if n > 9:
+                n -= 9
+        total += n
+    
+    if total % 10 == 0:
+        return "VALID!"
+    else:
+        return "INVALID!"
+    return numbers*2
+
+print(verify_card_number('453914889'))
+print(verify_card_number('4111-1111-1111-1111'))
+print(verify_card_number('1234 5678 9012 3456'))
+
+
+** end of main.py **
+

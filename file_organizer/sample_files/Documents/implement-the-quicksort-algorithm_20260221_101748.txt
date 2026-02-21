@@ -1,0 +1,24 @@
+** start of main.py **
+
+def quick_sort(numbers):
+    if len(numbers) == 0:
+        return []
+    pivot_value = numbers[0]
+    sublist1 = []
+    sublist2 = []
+    sublist3 = []
+    for i in numbers:
+        if i < pivot_value:
+            sublist1.append(i)
+        elif i == pivot_value:
+            sublist2.append(i)
+        elif i > pivot_value:
+            sublist3.append(i)
+
+    sorted_list = quick_sort(sublist1) + sublist2 + quick_sort(sublist3)
+    return sorted_list
+
+print(quick_sort([4,6,2,8,9,1,2,3]))
+
+** end of main.py **
+
